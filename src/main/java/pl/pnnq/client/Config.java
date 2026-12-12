@@ -36,6 +36,7 @@ public class Config {
     public Element ping = new Element(60, 16);
 
     public boolean watermark = true;
+    public Element watermarkPos = new Element(4, 4);
     public boolean freelook = true;
     public boolean zoom = true;
     public boolean ownNametag = false;

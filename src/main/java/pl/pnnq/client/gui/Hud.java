@@ -35,6 +35,7 @@ public final class Hud {
             add(list, "legs", c.legs, 46, 18);
             add(list, "boots", c.boots, 46, 18);
         }
+        if (c.watermark) add(list, "watermark", c.watermarkPos, 80, 10);
         add(list, "fps", c.fps, 52, 10);
         add(list, "ping", c.ping, 52, 10);
         add(list, "coords", c.coords, 120, 10);
@@ -49,9 +50,6 @@ public final class Hud {
     public static void render(DrawContext context) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.options.hudHidden || client.currentScreen instanceof HudEditorScreen) return;
-        if (PnnqClient.config.watermark) {
-            context.drawTextWithShadow(client.textRenderer, PnnqClient.NAME, 4, 4, 0xFFFFBE14);
-        }
         for (Widget widget : widgets()) draw(context, widget, false);
     }
 
@@ -64,6 +62,7 @@ public final class Hud {
         matrices.translate(widget.pos().x, widget.pos().y, 0f);
         matrices.scale(widget.pos().scale, widget.pos().scale, 1f);
         switch (widget.name()) {
+            case "watermark" -> context.drawTextWithShadow(text, PnnqClient.NAME, 0, 0, 0xFFFFBE14);
             case "helmet" -> armor(context, EquipmentSlot.HEAD, Items.DIAMOND_HELMET.getDefaultStack(), preview);
             case "chest" -> armor(context, EquipmentSlot.CHEST, Items.DIAMOND_CHESTPLATE.getDefaultStack(), preview);
             case "legs" -> armor(context, EquipmentSlot.LEGS, Items.DIAMOND_LEGGINGS.getDefaultStack(), preview);

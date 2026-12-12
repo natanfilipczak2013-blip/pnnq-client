@@ -83,6 +83,7 @@ public class MenuScreen extends Screen {
                 toggle("Tło też w menu gry", () -> c.backgroundInGameMenus, v -> c.backgroundInGameMenus = v);
                 toggle("Napis w rogu", () -> c.watermark, v -> c.watermark = v);
                 toggle("Korony", () -> c.crowns, v -> c.crowns = v);
+                toggle("Głowa na ekranie", () -> c.head.enabled, v -> c.head.enabled = v);
 
                 TextFieldWidget nick = new TextFieldWidget(textRenderer, 150, 20, Text.literal("Nick"));
                 nick.setMaxLength(16);

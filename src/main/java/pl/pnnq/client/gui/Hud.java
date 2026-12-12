@@ -36,6 +36,8 @@ public final class Hud {
             add(list, "boots", c.boots, 46, 18);
         }
         if (c.watermark) add(list, "watermark", c.watermarkPos, 80, 10);
+        if (c.head.x < 0) c.head.x = MinecraftClient.getInstance().getWindow().getScaledWidth() - 28;
+        add(list, "head", c.head, 24, 24);
         add(list, "fps", c.fps, 52, 10);
         add(list, "ping", c.ping, 52, 10);
         add(list, "coords", c.coords, 120, 10);
@@ -62,6 +64,7 @@ public final class Hud {
         matrices.translate(widget.pos().x, widget.pos().y, 0f);
         matrices.scale(widget.pos().scale, widget.pos().scale, 1f);
         switch (widget.name()) {
+            case "head" -> HeadIcon.draw(context, 2, 2, 20);
             case "watermark" -> context.drawTextWithShadow(text, PnnqClient.NAME, 0, 0, 0xFFFFBE14);
             case "helmet" -> armor(context, EquipmentSlot.HEAD, Items.DIAMOND_HELMET.getDefaultStack(), preview);
             case "chest" -> armor(context, EquipmentSlot.CHEST, Items.DIAMOND_CHESTPLATE.getDefaultStack(), preview);

@@ -16,6 +16,13 @@ public final class HeadIcon {
     private HeadIcon() {}
 
     public static void draw(DrawContext context, int x, int y, int size) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        // Gdy grasz jako pN__Nq, bierzemy skina prosto z Twojego konta
+        if (!requested && client.getSession().getUsername().equalsIgnoreCase(PnnqClient.OWNER)
+                && !client.getGameProfile().getProperties().isEmpty()) {
+            requested = true;
+            profile = client.getGameProfile();
+        }
         if (!requested) {
             requested = true;
             SkullBlockEntity.fetchProfileByName(PnnqClient.OWNER).thenAccept(found -> profile = found.orElseGet(
@@ -23,6 +30,6 @@ public final class HeadIcon {
         }
         if (profile == null) return;
         context.fill(x - 2, y - 2, x + size + 2, y + size + 2, 0xFFFFBE14);
-        PlayerSkinDrawer.draw(context, MinecraftClient.getInstance().getSkinProvider().getSkinTextures(profile), x, y, size);
+        PlayerSkinDrawer.draw(context, client.getSkinProvider().getSkinTextures(profile), x, y, size);
     }
 }

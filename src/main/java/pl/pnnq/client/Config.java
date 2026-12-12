@@ -37,6 +37,7 @@ public class Config {
 
     public boolean watermark = true;
     public Element watermarkPos = new Element(4, 4);
+    public Element head = new Element(-1, 4); // -1 = prawy górny róg
     public boolean freelook = true;
     public boolean zoom = true;
     public boolean ownNametag = false;

@@ -1,0 +1,41 @@
+pN__Nq client - Minecraft 1.21.4, Fabric
+
+WAŻNE: to jest kod moda, a nie gotowy .jar. Trzeba go raz zbudować.
+
+SPOSÓB 1 - na GitHubie (za darmo, nic nie instalujesz)
+1. Załóż konto na github.com i utwórz nowe repozytorium (New repository).
+2. Rozpakuj tego zipa. W repozytorium kliknij "uploading an existing file"
+   i przeciągnij WSZYSTKO z folderu pnnq-client (z folderem src).
+3. Folder .github bywa ukryty. Jeśli się nie wgrał: "Add file" > "Create new file",
+   nazwa: .github/workflows/build.yml  i wklej zawartość tego pliku.
+4. Wejdź w zakładkę Actions i poczekaj na zielony ptaszek.
+5. Kliknij zakończone zadanie i pobierz "pNNq-client-jar".
+6. Czerwony krzyżyk = błąd. Skopiuj czerwony tekst z logu i wyślij go do mnie.
+
+SPOSÓB 2 - na komputerze
+1. Zainstaluj Java JDK 25 (adoptium.net).
+2. W folderze pnnq-client otwórz terminal i wpisz:  gradlew build
+3. Mod będzie w build/libs (plik bez "sources" w nazwie).
+
+INSTALACJA
+1. Zainstaluj Fabric Loader dla 1.21.4 (fabricmc.net).
+2. Do folderu mods wrzuć: ten mod, Fabric API, Mod Menu (dla 1.21.4).
+3. Dla jak największej liczby FPS dorzuć: Sodium, Lithium, FerriteCore,
+   EntityCulling, ImmediatelyFast.
+
+STEROWANIE
+Prawy Shift  - menu
+Lewy Alt     - perspektywa (trzymaj)
+C            - zoom (trzymaj)
+Klawisze zmienisz w Opcje > Sterowanie.
+
+KORONY
+Złota = pN__Nq, zielona = reszta. Widzisz koronę u siebie, u pN__Nq i u nicków
+dodanych w menu (zakładka Wygląd). Mod sam nie wykryje, kto go ma, bo do tego
+potrzebny jest serwer. Możesz zrobić wspólną listę: wrzuć plik .txt z nickami
+(jeden w linii) np. na GitHub i wpisz jego adres "Raw" w polu crownListUrl
+w pliku config/pnnqclient.json (przed rozdaniem moda innym najlepiej ustawić
+ten adres na stałe w Config.java).
+
+UWAGA: część serwerów zabrania perspektywy (freelook), zoomu lub fullbrighta.
+Sprawdź regulamin, żeby nie dostać bana.

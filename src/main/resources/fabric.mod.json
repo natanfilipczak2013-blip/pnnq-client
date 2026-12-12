@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "pnnqclient",
+  "version": "${version}",
+  "name": "pN__Nq client",
+  "description": "Klient pN__Nq: HUD, perspektywa, mini itemy, low fire, fullbright, FPS boost i korony. Prawy Shift otwiera menu.",
+  "authors": ["pN__Nq"],
+  "license": "MIT",
+  "icon": "assets/pnnqclient/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["pl.pnnq.client.PnnqClient"],
+    "modmenu": ["pl.pnnq.client.ModMenuIntegration"]
+  },
+  "mixins": ["pnnqclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "modmenu": "*",
+    "sodium": "*",
+    "lithium": "*",
+    "ferritecore": "*",
+    "entityculling": "*",
+    "immediatelyfast": "*"
+  }
+}
